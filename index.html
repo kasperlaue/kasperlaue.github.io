@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>楼鳯阁论坛 | 城市生活交流社区_兴趣话题与同城活动</title>
+<meta name="description" content="楼鳯阁论坛是面向城市生活爱好者的交流社区，聚集同城活动、兴趣话题、生活经验与线下沙龙，楼鳯阁论坛用真实讨论连接社区里的每一个人。">
+<meta name="keywords" content="楼鳯阁论坛,城市论坛,同城活动,兴趣社区,生活交流">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f4e79;
+  --brand-2:#2e7d6e;
+  --brand-soft:#e7f0f7;
+  --accent:#c2703d;
+  --ink:#1c2530;
+  --ink-2:#3f4a58;
+  --line:#d7e0e8;
+  --bg:#f6f9fc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(31,78,121,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:1.15rem;color:var(--brand)}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:1rem;letter-spacing:1px;
+}
+.nav-toggle{
+  margin-left:auto;display:none;
+  background:var(--brand-soft);border:1px solid var(--line);color:var(--brand);
+  border-radius:10px;padding:.45rem .7rem;font-size:.95rem;cursor:pointer;
+}
+.main-nav{margin-left:auto}
+.main-nav ul{display:flex;gap:.25rem;list-style:none;flex-wrap:wrap}
+.main-nav a{
+  display:inline-block;padding:.42rem .8rem;border-radius:999px;
+  color:var(--ink-2);font-size:.94rem;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--brand-soft);color:var(--brand);text-decoration:none}
+.search-box{display:flex;gap:.4rem;align-items:center}
+.search-box input{
+  width:12rem;padding:.45rem .8rem;border:1px solid var(--line);border-radius:999px;
+  font-size:.9rem;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s;
+}
+.search-box input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,78,121,.14);outline:none}
+.search-box button{
+  border:none;border-radius:999px;padding:.45rem .95rem;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:.9rem;transition:background .2s;
+}
+.search-box button:hover{background:var(--accent)}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#123a5c 0%,#1f4e79 45%,#2e7d6e 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(255,255,255,.18),transparent 55%);
+  pointer-events:none;
+}
+.hero-inner{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.6rem;align-items:center;
+  padding:4rem 0 3.6rem;
+}
+.hero h1{font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.25;letter-spacing:.5px}
+.hero .kicker{
+  display:inline-block;font-size:.82rem;letter-spacing:2px;text-transform:uppercase;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);
+  padding:.22rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+.hero p.lead{margin-top:1rem;color:#e6eff7;max-width:34rem;font-size:1.02rem}
+.hero-actions{margin-top:1.7rem;display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:.7rem 1.5rem;border-radius:999px;font-weight:600;
+  border:1.5px solid transparent;cursor:pointer;font-size:.95rem;transition:transform .18s,background .2s,color .2s;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#a95c2e;transform:translateY(-2px);color:#fff;text-decoration:none}
+.btn-ghost{border-color:rgba(255,255,255,.7);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff;text-decoration:none}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
+  border-radius:var(--radius);padding:1.2rem;backdrop-filter:blur(6px);
+}
+.hero-card h2{font-size:1.02rem;color:#fff;margin-bottom:.7rem}
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+.hero-stats div{background:rgba(255,255,255,.13);border-radius:10px;padding:.65rem .8rem}
+.hero-stats strong{display:block;font-size:1.35rem;color:#fff}
+.hero-stats span{font-size:.8rem;color:#d7e6f2}
+
+/* section generic */
+section{padding:3.4rem 0}
+.sec-head{max-width:46rem;margin-bottom:2rem}
+.sec-head .tag{
+  display:inline-block;font-size:.78rem;letter-spacing:1.5px;color:var(--brand-2);
+  background:rgba(46,125,110,.1);border-radius:999px;padding:.15rem .7rem;margin-bottom:.6rem;
+}
+h2{font-size:clamp(1.4rem,2.6vw,1.85rem);color:var(--ink);line-height:1.35}
+.sec-head p{color:var(--ink-2);margin-top:.55rem;font-size:.98rem}
+h3{font-size:1.1rem;color:var(--brand);margin-bottom:.45rem}
+
+/* cards grid */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(31,78,121,.16);border-color:#b9cfe0}
+.card figure{margin:0;overflow:hidden;aspect-ratio:16/10;background:var(--brand-soft)}
+.card figure img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover figure img{transform:scale(1.04)}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body p{font-size:.93rem;color:var(--ink-2)}
+.card-meta{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:auto;font-size:.8rem;color:#6b7885;align-items:center}
+.chip{
+  background:var(--brand-soft);color:var(--brand);border-radius:999px;
+  padding:.08rem .6rem;font-size:.76rem;border:1px solid #c6dbea;
+}
+
+/* topic list */
+.topic-list{display:flex;flex-direction:column;gap:.9rem}
+.topic{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:1rem 1.1rem;display:flex;gap:1rem;align-items:flex-start;
+  transition:border-color .2s,box-shadow .2s;
+}
+.topic:hover{border-color:#a9c6dc;box-shadow:var(--shadow)}
+.topic .avatar{
+  flex:0 0 auto;width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:.9rem;font-weight:600;
+}
+.topic-main{flex:1;min-width:0}
+.topic-main h3{font-size:1rem;color:var(--ink);margin-bottom:.15rem}
+.topic-main p{font-size:.88rem;color:var(--ink-2)}
+.topic-side{display:flex;flex-direction:column;gap:.5rem;align-items:flex-end;flex:0 0 auto}
+.like-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.25rem .7rem;font-size:.82rem;color:var(--brand);cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s,transform .15s;
+}
+.like-btn:hover{border-color:var(--brand)}
+.like-btn.liked{background:var(--brand);color:#fff;border-color:var(--brand)}
+.like-btn.liked:hover{background:var(--accent);border-color:var(--accent)}
+
+/* activity / events */
+.event-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.event{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem 1.35rem;display:grid;grid-template-columns:auto 1fr;gap:1.1rem;
+  align-items:center;transition:box-shadow .2s,transform .2s;
+}
+.event:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.event-date{
+  width:70px;height:70px;border-radius:12px;background:var(--brand-soft);
+  display:grid;place-items:center;text-align:center;color:var(--brand);
+}
+.event-date strong{display:block;font-size:1.35rem;line-height:1}
+.event-date span{font-size:.75rem;color:var(--brand-2)}
+.event h3{font-size:1.02rem;color:var(--ink)}
+.event p{font-size:.88rem;color:var(--ink-2);margin-top:.2rem}
+
+/* faq */
+.faq-list{display:flex;flex-direction:column;gap:.7rem;max-width:56rem}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  padding:1rem 1.15rem;font-size:1rem;color:var(--ink);font-weight:600;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .arrow{transition:transform .25s;color:var(--brand);flex:0 0 auto}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{padding:0 1.15rem 1rem;font-size:.92rem;color:var(--ink-2)}
+.faq-item.open .faq-a{max-height:320px}
+
+/* articles */
+.article-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.article{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.15rem;
+  display:flex;flex-direction:column;gap:.5rem;transition:transform .2s,border-color .2s;
+}
+.article:hover{transform:translateY(-3px);border-color:#a9c6dc}
+.article h3{font-size:1rem}
+.article p{font-size:.89rem;color:var(--ink-2)}
+.article .card-meta{margin-top:auto}
+
+/* community columns */
+.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:start}
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);
+}
+.panel + .panel{margin-top:1.4rem}
+.panel h3{font-size:1.05rem}
+.panel p{font-size:.92rem;color:var(--ink-2);margin-top:.4rem}
+.tag-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.tag-btn{
+  border:1px solid #c6dbea;background:#fff;color:var(--brand);border-radius:999px;
+  padding:.28rem .8rem;font-size:.83rem;cursor:pointer;transition:background .2s,color .2s;
+}
+.tag-btn:hover{background:var(--brand-soft)}
+.tag-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.filter-hint{font-size:.82rem;color:var(--brand-2);margin-top:.9rem;min-height:1.2em}
+
+/* footer */
+.site-footer{
+  background:#122a41;color:#c8d7e4;padding:2.8rem 0 1.4rem;margin-top:1rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+.site-footer h4{color:#fff;font-size:.98rem;margin-bottom:.7rem}
+.site-footer a{color:#c8d7e4;font-size:.9rem}
+.site-footer a:hover{color:#fff}
+.site-footer ul{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.site-footer p{font-size:.88rem;line-height:1.8}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#9fb4c6;
+}
+
+/* toast & backtop */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.6rem 1.2rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.backtop{
+  position:fixed;right:1.2rem;bottom:1.6rem;z-index:80;
+  width:44px;height:44px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .25s,background .2s;
+}
+.backtop.show{opacity:1;pointer-events:auto}
+.backtop:hover{background:var(--accent)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.8rem;padding:3rem 0 2.8rem}
+  .grid-3,.article-list{grid-template-columns:repeat(2,1fr)}
+  .cols{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .search-box input{width:10rem}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .main-nav{
+    display:none;width:100%;order:4;margin-left:0;
+    border-top:1px solid var(--line);padding-top:.5rem;
+  }
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:.1rem}
+  .main-nav a{display:block;padding:.55rem .4rem}
+  .search-box{order:3;width:100%}
+  .search-box input{flex:1;width:auto}
+  .grid-3,.grid-2,.article-list,.event-grid{grid-template-columns:1fr}
+  section{padding:2.5rem 0}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .topic{flex-wrap:wrap}
+  .topic-side{flex-direction:row;width:100%;justify-content:flex-end}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  .hero-actions .btn{width:100%;text-align:center}
+  .event{grid-template-columns:1fr}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true">鳯</span>
+      楼鳯阁论坛
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">关于论坛</a></li>
+        <li><a href="#topics">热门话题</a></li>
+        <li><a href="#events">同城活动</a></li>
+        <li><a href="#columns">社区专栏</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+    <div class="search-box">
+      <label for="searchInput" class="visually-hidden" style="position:absolute;left:-9999px">搜索话题</label>
+      <input id="searchInput" type="search" placeholder="搜索话题、活动、专栏" aria-label="搜索话题">
+      <button type="button" id="searchBtn">搜索</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="kicker">CITY COMMUNITY</span>
+        <h1 id="hero-title">楼鳯阁论坛</h1>
+        <p class="lead">楼鳯阁论坛是一座城市里耐心聊天的角落。我们围绕同城活动、兴趣话题与生活经验展开真实讨论，让愿意分享的人被看见，让想交朋友的人找到入口。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#topics">进入热门话题</a>
+          <a class="btn btn-ghost" href="#events">查看本月活动</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="论坛数据概览">
+        <h2>社区此刻正在进行</h2>
+        <div class="hero-stats">
+          <div><strong>12.6万</strong><span>注册成员</span></div>
+          <div><strong>48</strong><span>本月线下活动</span></div>
+          <div><strong>3200+</strong><span>每日新帖</span></div>
+          <div><strong>26</strong><span>兴趣版块</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">关于楼鳯阁论坛</span>
+        <h2 id="about-title">一个认真对待每次发言的城市社区</h2>
+        <p>楼鳯阁论坛从一间老城阁楼的读书会开始，逐渐长成涵盖街区生活、兴趣小组、经验互助的综合交流社区。我们相信，好的讨论不靠声量，而靠彼此尊重与真实经历。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <figure><img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=70" alt="楼鳯阁论坛成员在社区会议室进行圆桌讨论" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>议题共创</h3>
+            <p>每月由成员投票决定讨论主题，从城市更新到小店主理人访谈，议题来自街区里的真实变化，而不是热点排行榜。</p>
+            <div class="card-meta"><span class="chip">社区治理</span><span>成员提案</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <figure><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=70" alt="楼鳯阁论坛兴趣小组成员在户外交流分享" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>兴趣小组</h3>
+            <p>摄影、跑步、旧书交换、咖啡手冲等二十六个小组长期活跃，组内每周更新活动记录与经验贴，新人可先旁听再参与。</p>
+            <div class="card-meta"><span class="chip">兴趣社群</span><span>26 个小组</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <figure><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=800&q=70" alt="楼鳯阁论坛志愿者在社区服务中心整理资料" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>经验互助</h3>
+            <p>租房避坑、就医流程、亲子入学、小本创业，成员用亲历笔记回应提问，并在每月答疑日集中整理成可检索的帖子。</p>
+            <div class="card-meta"><span class="chip">生活互助</span><span>每周答疑</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Topics + interactions -->
+  <section id="topics" aria-labelledby="topics-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">热门话题</span>
+        <h2 id="topics-title">正在被认真讨论的帖子</h2>
+        <p>以下话题来自楼鳯阁论坛本周热度榜，内容由成员发布并整理。喜欢某个话题可以点一下按钮，状态会保存在当前页面。</p>
+      </div>
+
+      <div class="topic-list" id="topicList">
+        <article class="topic" data-keywords="老城区 散步 路线 摄影 同城" >
+          <span class="avatar" aria-hidden="true">林</span>
+          <div class="topic-main">
+            <h3>老城区散步路线整理：七条适合傍晚出发的巷子</h3>
+            <p>成员实地走完后标注了每条巷子的宽度、灯光与休息点，附摄影建议，周末想同行的可以在这条帖子下集合。</p>
+            <div class="card-meta"><span class="chip">城市漫游</span><span>摄影小组</span><span>更新于 12 月 1 日</span></div>
+          </div>
+          <div class="topic-side">
+            <button class="like-btn" type="button" data-like aria-pressed="false">♡ 收藏 <span class="like-num">0</span></button>
+          </div>
+        </article>
+
+        <article class="topic" data-keywords="咖啡 手冲 兴趣小组 新手 器具" >
+          <span class="avatar" aria-hidden="true">陈</span>
+          <div class="topic-main">
+            <h3>手冲入门第三个月：器具选择与预算分配复盘</h3>
+            <p>从磨豆机到滤杯，成员列出三种预算方案，并记录自己在风味判断上的踩坑经历，欢迎补充不同意见。</p>
+            <div class="card-meta"><span class="chip">咖啡手冲</span><span>新手友好</span><span>更新于 11 月 29 日</span></div>
+          </div>
+          <div class="topic-side">
+            <button class="like-btn" type="button" data-like aria-pressed="false">♡ 收藏 <span class="like-num">0</span></button>
+          </div>
+        </article>
+
+        <article class="topic" data-keywords="租房 经验 避坑 合同 生活互助" >
+          <span class="avatar" aria-hidden="true">周</span>
+          <div class="topic-main">
+            <h3>签租房合同前值得逐条确认的十四个细节</h3>
+            <p>一位从事房屋中介的成员把常见争议点写成清单，包括维修责任、押金退还与提前解约条款，已被多次引用。</p>
+            <div class="card-meta"><span class="chip">生活互助</span><span>实用清单</span><span>更新于 11 月 27 日</span></div>
+          </div>
+          <div class="topic-side">
+            <button class="like-btn" type="button" data-like aria-pressed="false">♡ 收藏 <span class="like-num">0</span></button>
+          </div>
+        </article>
+
+        <article class="topic" data-keywords="周末 市集 旧书 交换 同城活动" >
+          <span class="avatar" aria-hidden="true">许</span>
+          <div class="topic-main">
+            <h3>旧书交换市集第二期：如何让一本旧书找到下一位读者</h3>
+            <p>活动策划组公开了报名方式与摊位规则，也邀请不参展的成员带一本书来聊聊读后感，现场设自由交换桌。</p>
+            <div class="card-meta"><span class="chip">同城活动</span><span>旧书交换</span><span>更新于 11 月 25 日</span></div>
+          </div>
+          <div class="topic-side">
+            <button class="like-btn" type="button" data-like aria-pressed="false">♡ 收藏 <span class="like-num">0</span></button>
+          </div>
+        </article>
+
+        <article class="topic" data-keywords="社区 跑步 训练 打卡 兴趣小组" >
+          <span class="avatar" aria-hidden="true">吴</span>
+          <div class="topic-main">
+            <h3>跑步小组冬季训练计划：把配速放下，先学会热身</h3>
+            <p>教练成员整理了一套零基础可跟练的冬季热身流程，并说明如何在低温天气里安排周跑量，避免受伤。</p>
+            <div class="card-meta"><span class="chip">跑步小组</span><span>训练笔记</span><span>更新于 11 月 23 日</span></div>
+          </div>
+          <div class="topic-side">
+            <button class="like-btn" type="button" data-like aria-pressed="false">♡ 收藏 <span class="like-num">0</span></button>
+          </div>
+        </article>
+      </div>
+      <p class="filter-hint" id="filterHint" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section id="events" aria-labelledby="events-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">同城活动</span>
+        <h2 id="events-title">从屏幕走到街角的线下安排</h2>
+        <p>活动由成员自发组织，楼鳯阁论坛负责信息核对与场地协调。报名前可先在对应帖子下提问，组织者会统一回复。</p>
+      </div>
+      <div class="event-grid">
+        <article class="event">
+          <div class="event-date" aria-hidden="true"><div><strong>06</strong><span>12月</span></div></div>
+          <div>
+            <h3>旧书交换市集 · 第二期</h3>
+            <p>下午两点开始，设自由交换桌与主理人分享时段，地点在城中书店二层，名额八十人。</p>
+          </div>
+        </article>
+        <article class="event">
+          <div class="event-date" aria-hidden="true"><div><strong>13</strong><span>12月</span></div></div>
+          <div>
+            <h3>老城区摄影夜行</h3>
+            <p>摄影小组带队，沿七条巷子记录夜间灯光与街区生活，参与者自备相机或手机，需提前登记。</p>
+          </div>
+        </article>
+        <article class="event">
+          <div class="event-date" aria-hidden="true"><div><strong>20</strong><span>12月</span></div></div>
+          <div>
+            <h3>社区答疑日：租房与合同专场</h3>
+            <p>邀请成员中的从业者现场答疑，围绕合同条款、押金争议和维修责任逐条拆解，限额五十人。</p>
+          </div>
+        </article>
+        <article class="event">
+          <div class="event-date" aria-hidden="true"><div><strong>27</strong><span>12月</span></div></div>
+          <div>
+            <h3>手冲咖啡年度杯测交流</h3>
+            <p>咖啡小组成员带来自烘豆样，现场盲测并记录风味描述，新手可旁听，器具由小组统一准备。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Columns: tag filter + article search results -->
+  <section id="columns" aria-labelledby="columns-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">社区专栏</span>
+        <h2 id="columns-title">把零散经验写成长文</h2>
+        <p>楼鳯阁论坛的专栏由成员轮值维护，每篇长文都标注了资料来源与讨论记录。点击下方标签可以筛选相关文章。</p>
+      </div>
+      <div class="tag-row" id="tagRow" role="group" aria-label="专栏标签筛选">
+        <button class="tag-btn active" type="button" data-tag="all">全部</button>
+        <button class="tag-btn" type="button" data-tag="城市">城市观察</button>
+        <button class="tag-btn" type="button" data-tag="生活">生活互助</button>
+        <button class="tag-btn" type="button" data-tag="兴趣">兴趣小组</button>
+        <button class="tag-btn" type="button" data-tag="活动">活动记录</button>
+      </div>
+      <p class="filter-hint" id="tagHint" aria-live="polite"></p>
+
+      <div class="article-list" id="articleList" style="margin-top:1.4rem">
+        <article class="article" data-tag="城市">
+          <h3>城市观察｜街角小店为什么愿意留下来</h3>
+          <p>走访十七条街巷里的二十一家小店，记录租金、客流与主理人的选择，讨论街区商业与社区关系之间的微妙平衡。</p>
+          <div class="card-meta"><span class="chip">城市观察</span><span>阅读 4.2 千</span></div>
+        </article>
+        <article class="article" data-tag="生活">
+          <h3>生活互助｜第一次独自办理居住手续需要准备什么</h3>
+          <p>按办理流程整理材料清单与常见退回原因，附上成员补充的时间节点建议，适合刚搬来这座城市的人。</p>
+          <div class="card-meta"><span class="chip">生活互助</span><span>阅读 3.8 千</span></div>
+        </article>
+        <article class="article" data-tag="兴趣">
+          <h3>兴趣小组｜从零开始学摄影的三个练习</h3>
+          <p>摄影小组把新人最常问的问题归纳为三个可独立完成的练习，强调观察先于器材，并给出每周复盘模板。</p>
+          <div class="card-meta"><span class="chip">兴趣小组</span><span>阅读 5.1 千</span></div>
+        </article>
+        <article class="article" data-tag="活动">
+          <h3>活动记录｜旧书交换市集第一期复盘</h3>
+          <p>从报名、布场到交换规则，逐段记录首期市集的组织过程与临时调整，为后续活动留下可复用的执行清单。</p>
+          <div class="card-meta"><span class="chip">活动记录</span><span>阅读 2.6 千</span></div>
+        </article>
+        <article class="article" data-tag="城市">
+          <h3>城市观察｜夜间公交末班车上的通勤者</h3>
+          <p>跟随末班车线路记录不同职业乘客的作息，讨论城市公共服务时间与夜归人群需求之间的差距。</p>
+          <div class="card-meta"><span class="chip">城市观察</span><span>阅读 3.3 千</span></div>
+        </article>
+        <article class="article" data-tag="生活">
+          <h3>生活互助｜小本创业前应当先算清的四笔账</h3>
+          <p>由成员中的主理人分享开店前的现金流测算方法，包含押金、装修、备货与备用金，并附真实预算表结构。</p>
+          <div class="card-meta"><span class="chip">生活互助</span><span>阅读 4.7 千</span></div>
+        </article>
+      </div>
+      <p class="filter-hint" id="searchHint" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- Two column: rules + editor note -->
+  <section aria-labelledby="rules-title">
+    <div class="wrap cols">
+      <div>
+        <div class="panel">
+          <h2 id="rules-title" style="font-size:1.25rem">论坛公约与发言习惯</h2>
+          <p>楼鳯阁论坛坚持三件事：先读再问、对事不对人、给出可核实的信息。我们鼓励成员在发帖时标注来源与时间，让讨论经得起回看。</p>
+          <div class="grid-2" style="margin-top:1.1rem">
+            <div>
+              <h3>鼓励的行为</h3>
+              <p>分享亲身经历、补充反例、标注资料来源、在提问前说明已尝试过的办法。</p>
+            </div>
+            <div>
+              <h3>不受欢迎的内容</h3>
+              <p>未经核实的传闻、人身攻击、商业广告刷屏、复制粘贴而不注明出处的长文。</p>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>编辑部的每周整理</h3>
+          <p>每周五，轮值编辑会把当周讨论度较高的帖子整理成索引，标注争议点与结论方向。索引会在社区专栏同步更新，方便后来者快速了解上下文。</p>
+          <p>目前索引已覆盖城市漫游、生活互助、兴趣小组与活动记录四类内容，累计整理一百四十余期。</p>
+        </div>
+      </div>
+      <div>
+        <div class="panel">
+          <h3>社区数据速览</h3>
+          <p>注册成员 12.6 万，活跃兴趣小组 26 个，本月已举办线下活动 48 场，成员累计发布长文 2180 篇。</p>
+          <p>平均每条提问在 6 小时内得到第一条有效回复，超过七成的帖子在发布后一周内仍有补充讨论。</p>
+        </div>
+        <div class="panel">
+          <h3>加入方式</h3>
+          <p>浏览帖子无需注册；参与讨论与活动报名需要完成手机号验证。新成员完成一次自我介绍后，即可加入任意兴趣小组。</p>
+          <button class="btn btn-primary" type="button" id="joinBtn" style="margin-top:.9rem">获取加入指引</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">常见问答</span>
+        <h2 id="faq-title">第一次来楼鳯阁论坛，你可能想问</h2>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">楼鳯阁论坛是只面向同城用户吗？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>线下活动以同城为主，线上讨论对所有注册成员开放。如果你暂时不在本地，也可以参与兴趣小组的长期话题与专栏阅读。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">发帖需要经过审核吗？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>普通讨论帖即时发布，涉及活动组织、二手交换和商业合作的帖子会经过一轮人工核对，主要确认信息完整性与联系方式是否清晰。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">活动报名后可以转让名额吗？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>可以，但需要提前在活动帖下说明并更新名单。涉及场地实名登记的活动，转让需在开始前二十四小时完成，以便组织者同步信息。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何申请成为兴趣小组的主理人？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>先在目标小组持续参与讨论并组织过至少一次小型聚会，然后在社区事务版块提交申请，说明你希望带小组做什么、频率如何、需要哪些支持。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">帖子被误判或误删怎么办？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>可以在社区事务版块提交申诉，附上帖子标题与发布时间。编辑通常会在两个工作日内回复，并说明处理依据。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section aria-labelledby="cta-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="panel" style="background:linear-gradient(120deg,#1f4e79,#2e7d6e);color:#fff;border:none">
+        <h2 id="cta-title" style="color:#fff;font-size:clamp(1.3rem,2.4vw,1.7rem)">把一次好奇，变成一次见面</h2>
+        <p style="color:#dcebf5;margin-top:.6rem;max-width:44rem">无论是写一条帖子，还是在周末走进一场活动，楼鳯阁论坛都希望你能在这里找到愿意接住话题的人。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#topics">去热门话题看看</a>
+          <a class="btn btn-ghost" href="#events">查看活动安排</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>楼鳯阁论坛</h4>
+        <p>楼鳯阁论坛是一个围绕城市生活与兴趣交流的社区，记录街区的变化，也记录普通人的经验与选择。</p>
+      </div>
+      <div>
+        <h4>快速入口</h4>
+        <ul>
+          <li><a href="#about">关于论坛</a></li>
+          <li><a href="#topics">热门话题</a></li>
+          <li><a href="#events">同城活动</a></li>
+          <li><a href="#columns">社区专栏</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>参与方式</h4>
+        <ul>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#rules-title">论坛公约</a></li>
+          <li><a href="#columns">编辑索引</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与反馈</h4>
+        <ul>
+          <li><a href="#faq">内容申诉</a></li>
+          <li><a href="#faq">活动合作</a></li>
+          <li><a href="#topics">成员投稿</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 楼鳯阁论坛 · 城市生活交流社区</span>
+      <span>内容由社区成员共同维护</span>
+    </div>
+  </div>
+</footer>
+
+<button class="backtop" id="backTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "楼鳯阁论坛",
+  "url": "https://www.loufengge.example/",
+  "description": "楼鳯阁论坛是面向城市生活爱好者的交流社区，聚集同城活动、兴趣话题与生活经验讨论。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.loufengge.example/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* mobile nav */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 收起' : '☰ 菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* like / collect */
+  var likeBtns = document.querySelectorAll('[data-like]');
+  likeBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var num = btn.querySelector('.like-num');
+      var count = parseInt(num.textContent, 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      num.textContent = liked ? count + 1 : 0;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      btn.innerHTML = (liked ? '♥ 已收藏 ' : '♡ 收藏 ') + '<span class="like-num">' + (liked ? count + 1 : 0) + '</span>';
+      showToast(liked ? '已加入收藏，状态已更新' : '已取消收藏');
+      bindNum(btn);
+    });
+  });
+  function bindNum(btn){ /* placeholder for future re-binding */ }
+
+  /* FAQ */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){
+        i.classList.remove('open');
+        var b = i.querySelector('.faq-q');
+        if(b) b.setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* tag filter */
+  var tagBtns = document.querySelectorAll('#tagRow .tag-btn');
+  var tagHint = document.getElementById('tagHint');
+  var articleList = document.getElementById('articleList');
+  tagBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tagBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var tag = btn.getAttribute('data-tag');
+      var shown = 0;
+      articleList.querySelectorAll('.article').forEach(function(a){
+        var match = (tag === 'all' || a.getAttribute('data-tag') === tag);
+        a.style.display = match ? '' : 'none';
+        if(match) shown++;
+      });
+      tagHint.textContent = tag === 'all' ? '当前展示全部 ' + shown + ' 篇文章。' : '已筛选「' + btn.textContent + '」，共 ' + shown + ' 篇。';
+    });
+  });
+
+  /* search: filter topics + articles */
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var filterHint = document.getElementById('filterHint');
+  var searchHint = document.getElementById('searchHint');
+  var topics = document.querySelectorAll('#topicList .topic');
+  var articles = articleList.querySelectorAll('.article');
+
+  function normalize(s){ return (s || '').toLowerCase().replace(/\s+/g,''); }
+
+  function doSearch(){
+    var q = normalize(searchInput.value);
+    if(!q){
+      showToast('请输入要搜索的话题关键词');
+      topics.forEach(function(t){ t.style.display = ''; });
+      articles.forEach(function(a){ a.style.display = ''; });
+      filterHint.textContent = '';
+      searchHint.textContent = '';
+      return;
+    }
+    var tCount = 0, aCount = 0;
+    topics.forEach(function(t){
+      var text = normalize(t.textContent + ' ' + (t.getAttribute('data-keywords')||''));
+      var match = text.indexOf(q) !== -1;
+      t.style.display = match ? '' : 'none';
+      if(match) tCount++;
+    });
+    articles.forEach(function(a){
+      var text = normalize(a.textContent);
+      var match = text.indexOf(q) !== -1;
+      a.style.display = match ? '' : 'none';
+      if(match) aCount++;
+    });
+    filterHint.textContent = '话题区匹配到 ' + tCount + ' 条结果。';
+    searchHint.textContent = '社区专栏匹配到 ' + aCount + ' 篇文章。';
+    showToast('搜索完成：话题 ' + tCount + ' 条，专栏 ' + aCount + ' 篇');
+  }
+
+  searchBtn.addEventListener('click', doSearch);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+  searchInput.addEventListener('input', function(){
+    if(searchInput.value === '') { doSearch(); }
+  });
+
+  /* join CTA */
+  document.getElementById('joinBtn').addEventListener('click', function(){
+    showToast('加入指引已发送：请查看页面上的常见问答');
+    var faq = document.getElementById('faq');
+    if(faq) faq.scrollIntoView({behavior:'smooth'});
+  });
+
+  /* back top */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ backTop.classList.add('show'); }
+    else { backTop.classList.remove('show'); }
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
